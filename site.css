@@ -13,7 +13,7 @@ h1{font-size:clamp(36px,5.2vw,56px);font-weight:700}
 h2{font-size:clamp(28px,3.4vw,38px);font-weight:700}
 h3{font-size:clamp(21px,2.2vw,25px);font-weight:700}
 p{margin:0 0 1em}
-.in{max-width:1120px;margin:0 auto;padding:0 max(5vw,18px)}
+.in{max-width:1120px;margin:0 auto;padding:0 clamp(18px,5vw,48px)}
 .read{max-width:44rem}
 .mute{color:var(--mute)}
 a{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--blue) 45%,transparent);text-decoration-thickness:1.5px;text-underline-offset:.22em;transition:text-decoration-color .2s,color .2s}

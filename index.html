@@ -12,7 +12,7 @@
 <body>
 <style>
 .hero{padding:clamp(40px,7vw,96px) 0 clamp(48px,6vw,80px)}
-.hero h1{font-size:clamp(28px,3.3vw,40px);max-width:none;text-wrap:wrap}@media(min-width:760px){.hero h1 span{white-space:nowrap}}
+.hero h1{font-size:clamp(28px,3.3vw,40px);max-width:none;text-wrap:wrap}.hhead>div{container-type:inline-size}@supports(font-size:1cqi){.hero h1{font-size:clamp(26px,4.9cqi,40px)}}@media(min-width:760px){.hero h1 span{white-space:nowrap}}
 .hhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
 .ph-ring{width:clamp(120px,17vw,210px);aspect-ratio:1;margin:10px;border-radius:50%;overflow:hidden;outline:2px solid var(--blue);outline-offset:7px;transition:outline-offset .8s cubic-bezier(.2,.7,.2,1)}
 .ph-ring:hover{outline-offset:12px}
