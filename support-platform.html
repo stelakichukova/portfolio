@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support platform case study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="in">
+  <nav class="nav" aria-label="Main"><a class="me" href="index.html">Stela Kichukova</a><div><a href="index.html#work" aria-current="page">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></div></nav>
+  <header class="top">
+    <a class="back" href="index.html#work">Back to work</a>
+    <h1>Support platform: from a crowded dashboard to an AI Assistant</h1>
+    <p class="lead">How I made a support tool easier to read, and why its next phase became an AI Assistant that prepares each case for a person to approve.</p>
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Lead designer</dd></div>
+      <div><dt>Years</dt><dd>2024 to 2026</dd></div>
+      <div><dt>Users</dt><dd>1,200+ support and operations employees</dd></div>
+      <div><dt>Status</dt><dd>Header and AI Assistant shipped</dd></div>
+    </dl>
+  </header>
+  <figure>
+    <button class="shot" type="button"><img src="img/userhub.jpg" alt="The support platform with the collapsed customer header, wallet transactions, bet history, fraud flags and the AI Assistant panel proposing a five-step plan"></button>
+    <figcaption>The final support platform: compact header, the widgets agents work with, and the AI Assistant on the right. Recreated with fictional data; select any screen to enlarge it.</figcaption>
+  </figure>
+</div>
+
+<main class="in body">
+<section class="read">
+  <h2>Context</h2>
+  <p>The support platform is the tool support and operations teams use to look into a customer’s account and resolve their case. More than 1,200 employees work in it. I led the design as part of the design team, working with product managers, developers and the agents themselves.</p>
+  <p>I learned what agents needed through discussions and regular meetings with some of them, and from the documentation behind each process. The goal was simple: help agents find what they need without searching, so each case takes less time.</p>
+</section>
+
+<section class="read">
+  <h2>The problem</h2>
+  <ul>
+    <li><b>Too much at once.</b> The header showed so much that the few facts that mattered were hard to find.</li>
+    <li><b>Broken on small screens.</b> The header pushed the widgets down, and on smaller screens its layout broke.</li>
+    <li><b>Page hopping.</b> Agents moved between pages to piece a case together.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="read d">
+    <p class="num" id="d1">Decision 1</p>
+    <h3>Collapse the header instead of trimming it, and organize it in tabs</h3>
+    <p>Removing information would have hurt the agents who needed it. So the header always shows the essentials: name, ID, fraud flags, location and VIP status. Everything else moves into an expandable area, grouped into tabs, which agents can open and compare with the widgets below.</p>
+    <div class="tc"><div><b>What it gave</b>A clear view at a glance and more room for widgets, especially on small screens.</div><div><b>What it cost</b>Some details are one click further away.</div></div>
+  </div>
+  <figure>
+    <div class="seg" data-seg="hdr" role="group" aria-label="Header state">
+      <button type="button" aria-pressed="true" data-src="img/uh-collapsed.jpg" data-alt="Collapsed header with the key customer facts and a More details link">Collapsed</button>
+      <button type="button" aria-pressed="false" data-src="img/uh-expanded.jpg" data-alt="Expanded header with tabs for general info, account balance, limits and RAF">Expanded</button>
+    </div>
+    <button class="shot" type="button"><img id="hdr" src="img/uh-collapsed.jpg" alt="Collapsed header with the key customer facts and a More details link"></button>
+    <figcaption>Switch between the collapsed and expanded header.</figcaption>
+  </figure>
+</section>
+
+<section class="read">
+  <div class="d">
+    <p class="num" id="d2">Decision 2</p>
+    <h3>From dashboards to an AI Assistant</h3>
+    <p>The planned next phase was a set of widgets for building dashboards by issue type, so agents would stop jumping between pages. Then product and senior management decided to invest in AI instead.</p>
+    <p>The goal didn’t change, so I redesigned the answer. Instead of a dashboard for each kind of issue, an AI Assistant (called Case Assistant in the product) gathers the information for the specific case, shows the key artifacts and proposes a plan.</p>
+  </div>
+</section>
+<div class="flow" aria-label="How the AI Assistant handles a case">
+  <span class="n">Case opened</span><span class="ar">›</span>
+  <span class="n k">AI Assistant gathers information</span><span class="ar">›</span>
+  <span class="n k">Key artifacts, then a plan</span><span class="ar">›</span>
+  <span class="n h">Person approves</span><span class="ar">›</span>
+  <span class="n">Runs automatically<small>or the person acts manually</small></span>
+</div>
+
+<section>
+  <div class="read d">
+    <p class="num">Decision 3</p>
+    <h3>Evidence before the plan</h3>
+    <p>Stakeholders initially asked for the proposed plan to sit at the top of the AI Assistant, with the key artifacts collapsed below it.</p>
+    <p>I proposed an order that follows how agents actually handle a case: a short summary, then the key artifacts, expanded by default, then the plan. Artifacts can be collapsed later, but nothing is hidden before someone presses Accept &amp; run. By walking through a real case step by step, I convinced the stakeholders that this order was more logical.</p>
+    <div class="tc"><div><b>What it gave</b>Agents check the evidence before acting, so nothing is missed.</div><div><b>What it cost</b>A longer panel and a little more scrolling to reach the plan.</div></div>
+  </div>
+  <div class="cmp">
+    <figure>
+      <p class="vlabel no">Proposed by stakeholders, not shipped</p>
+      <button class="shot" type="button"><img src="img/cv-declined.jpg" alt="Declined layout: the proposed plan and Accept and run button come first, with key artifacts collapsed below"></button>
+      <figcaption>Plan first, evidence collapsed. Easy to approve without checking the facts.</figcaption>
+    </figure>
+    <figure>
+      <p class="vlabel yes">Final</p>
+      <button class="shot" type="button"><img src="img/cv-final.jpg" alt="Final layout: summary, key artifacts expanded, then a five-step plan, Accept and run, sources and feedback"></button>
+      <figcaption>Summary, then key artifacts, then the plan. Each step says whether it runs automatically or needs an agent. Sources sit just above the action, feedback at the bottom.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="read">
+  <div class="d">
+    <p class="num" id="d4">Decision 4</p>
+    <h3>Earn trust first, add actions later</h3>
+    <p>Issuing a credit or editing the proposed reply to the customer could eventually happen inside the AI Assistant too. Together with product management, we postponed those actions until the model was better trained and the support team trusted it.</p>
+    <p>At launch there is one action: approve the plan. Automated steps then run, and manual steps stay with the agent. Every action is logged to the audit notes.</p>
+    <p>To build that trust, I also proposed two additions:</p>
+    <ul>
+      <li><b>Sources,</b> placed right above Accept &amp; run, so agents can check where each piece of information comes from before they approve.</li>
+      <li><b>Feedback on answers,</b> a quick “Was this helpful?” and a link to give detailed feedback, so agents can tell us when the AI Assistant is wrong and help train the model.</li>
+    </ul>
+    <p>Both shipped with the first release.</p>
+    <div class="tc"><div><b>What it gave</b>A safe first version people would actually use.</div><div><b>What it cost</b>Some steps still happen outside the AI Assistant, for now.</div></div>
+  </div>
+</section>
+
+
+<section>
+  <div class="side">
+    <div class="read d">
+      <p class="num">Decision 5</p>
+      <h3>Say plainly what the AI Assistant can’t do</h3>
+      <p>Product management decided which case types the AI Assistant covers. For everything else, an empty panel or a vague answer would cost it its credibility.</p>
+      <p>So the AI Assistant says clearly that the case isn’t covered yet, sends the agent back to the widgets on the page, and lists the case types it does handle today.</p>
+    </div>
+    <figure style="margin-top:0">
+      <button class="shot" type="button"><img src="img/uh-uncovered-crop.jpg" alt="AI Assistant message: this case type isn't covered yet, with a list of the case types it covers today"></button>
+    </figure>
+  </div>
+</section>
+
+<section class="read">
+  <h2>Outcome</h2>
+  <p>The collapsible header and the AI Assistant both shipped. Agents get a compact view with more room for the information they work with, and an AI Assistant that prepares the case and a plan for them to approve.</p>
+</section>
+
+<section class="read">
+  <h2>What I’d take forward</h2>
+  <p>My first instinct was to give the AI Assistant every action from day one: issue credits, edit replies, run every step. Launching with a single “approve the plan” action instead taught me that a smaller first version people trust is worth more than a complete one they avoid. The bigger vision is still there; it just has to be earned.</p>
+</section>
+
+<section class="next">
+  <p class="mute" style="margin-bottom:8px">Next case study</p>
+  <h2><a href="disputes.html">Disputes: from screenshots to one click</a></h2>
+</section>
+</main>
+<footer><div class="in">Stela Kichukova, 2026. Screens are recreated with fictional data and simplified to protect confidential information.</div></footer>
+<script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AML investigation case study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="in">
+  <nav class="nav" aria-label="Main"><a class="me" href="index.html">Stela Kichukova</a><div><a href="index.html#work" aria-current="page">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></div></nav>
+  <header class="top">
+    <a class="back" href="index.html#work">Back to work</a>
+    <h1>AML investigation: from a spreadsheet to a user ID</h1>
+    <p class="lead">How I replaced a copy-and-paste Excel process with one page that collects, shows and exports everything an investigator needs.</p>
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Sole designer</dd></div>
+      <div><dt>Year</dt><dd>2026</dd></div>
+      <div><dt>Users</dt><dd>Risk Ops and AML team</dd></div>
+      <div><dt>Scope</dt><dd>Built from scratch</dd></div>
+    </dl>
+  </header>
+  <figure>
+    <button class="shot" type="button"><img src="img/fcc.jpg" alt="AML review page: customer information, lifetime KPIs, period figures, deposits versus withdrawals and payment method charts, monthly totals, and an AI summary panel"></button>
+    <figcaption>One page per investigation. Recreated with fictional data; select any screen to enlarge it.</figcaption>
+  </figure>
+</div>
+
+<main class="in body">
+<section class="read">
+  <h2>Context</h2>
+  <p>Financial crime compliance (FCC) reviews ask a simple question that takes a lot of work to answer: does this customer’s money and activity make sense? To answer it, investigators needed data from many places, assembled by hand.</p>
+  <p>I was the only designer on the project. I learned what investigators needed through regular meetings with them and the documentation for the review process, and agreed with stakeholders exactly what the page should show.</p>
+</section>
+
+<section>
+  <h2 class="read">Before and after</h2>
+  <div class="ba">
+    <div>
+      <h4>Before</h4>
+      <p class="sub">Manual, for every review</p>
+      <ol>
+        <li>Collect data from several tools</li>
+        <li>Paste it into one Excel sheet</li>
+        <li>Review the sheet</li>
+        <li>Upload it to the external AML tool</li>
+      </ol>
+    </div>
+    <div class="after">
+      <h4>After</h4>
+      <p class="sub">Automatic, from a single user ID</p>
+      <ol>
+        <li>Enter the user ID and period</li>
+        <li>Everything is collected and visualized</li>
+        <li>An AI summary highlights the facts</li>
+        <li>Export to the AML tool in one step</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="read">
+  <div class="d">
+    <p class="num">Decision 1</p>
+    <h3>Everything an investigator needs, in the order they review it</h3>
+    <p>The page follows the review: who the customer is, their lifetime figures, then the selected period, broken down into tabs for financial transactions, deposits and withdrawals, casino and predictions. Charts show trends at a glance, and the monthly table below gives the exact figures.</p>
+    <div class="tc"><div><b>What it gave</b>No more collecting data from other tools or building spreadsheets.</div><div><b>What it cost</b>A long, information-heavy page, with some details one tab away.</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="side">
+    <div class="read d">
+      <p class="num">Decision 2</p>
+      <h3>An AI summary that informs but never acts</h3>
+      <p>Once the data has loaded, an AI summary lists the facts that matter: the customer’s profile, money in and out, gambling activity and linked risk signals.</p>
+      <p>Here, unlike in the support platform, the AI takes no action and proposes no plan. The decision stays entirely with the investigator, and the summary says so, asking them to verify before deciding.</p>
+    </div>
+    <figure style="margin-top:0">
+      <button class="shot" type="button"><img src="img/cv-summary.jpg" alt="AI summary panel with profile, deposits and withdrawals, gambling activity and linked risk signals, ending with a note that it is read-only and should be verified"></button>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="read d">
+    <p class="num">Decision 3</p>
+    <h3>Export as evidence, in the format they already use</h3>
+    <p>Investigators still submit their findings to an external AML tool. The export packages everything on the page into a spreadsheet, one sheet per section, and attaches it to the case. Investigators choose whether to include the AI summary.</p>
+  </div>
+  <figure>
+    <button class="shot" type="button"><img src="img/fcc-export.jpg" alt="Export preview: a read-only spreadsheet with seven sheets, an option to include the AI summary, and an Upload to AML tool button"></button>
+    <figcaption>A read-only preview before upload.</figcaption>
+  </figure>
+</section>
+
+<section class="read">
+  <h2>Outcome</h2>
+  <p>A review that started with collecting and pasting data now starts with a user ID. Investigators spend their time reviewing, not assembling.</p>
+</section>
+
+<section class="next">
+  <p class="mute" style="margin-bottom:8px">Back to the start</p>
+  <h2><a href="support-platform.html">Support platform: from a crowded dashboard to an AI Assistant</a></h2>
+</section>
+</main>
+<footer><div class="in">Stela Kichukova, 2026. Screens are recreated with fictional data and simplified to protect confidential information.</div></footer>
+<script src="site.js"></script>
+</body>
+</html>
