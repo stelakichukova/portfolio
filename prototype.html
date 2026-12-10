@@ -195,6 +195,10 @@
 
 /* responsive app: desktop sizes only */
 .app{min-width:940px}
+.sc,.ext{height:clamp(600px,calc(100vh - 80px),760px);min-height:0}
+.sc{grid-template-rows:auto minmax(0,1fr)}
+.sc-main,.sc-nav{overflow:auto;min-height:0}
+.ca-b{min-height:0;overscroll-behavior:contain}
 .tbw{overflow-x:auto}
 .tb td.pos,.tb td.neg{white-space:nowrap}
 .sc-top .search{flex:0 1 260px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -400,7 +404,7 @@ function consoleView(){const c=CASES[cur];const sig=[screen,cur,S.phase,S.manual
  <div class="sc-main">${header(c)}${widgets(c)}</div>
  <aside class="ca" aria-label="Case Assistant"><div class="ca-h"><span class="ca-ic">${SPARK}</span><div><b>Case Assistant</b><small>Case #${cur} · ${S.phase==='load'?'analysing…':'analysed just now'}</small></div><span class="ai">AI</span></div>
  <div class="ca-b" aria-live="polite">${panel(c)}</div>${feedbackFooter()}${popover()}</aside></div>`;
- app.classList.toggle('still',keep);app.style.minHeight='';const nb=app.querySelector('.ca-b');if(nb&&keep)nb.scrollTop=bt;if(keep)scrollTo(sx,sy);
+ app.classList.toggle('still',keep);app.style.minHeight='';const nb=app.querySelector('.ca-b');if(nb&&keep)nb.scrollTop=bt;if(keep)scrollTo(sx,sy);if(!keep&&nb&&(S.phase==='done'||S.rejected)){const r=nb.querySelector('.ok-msg,.info.fade');if(r)nb.scrollTop=Math.max(0,r.offsetTop-nb.offsetTop-12)}
  S.fbAnim=false;wire(c)}
 
 function panel(c){
