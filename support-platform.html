@@ -4,7 +4,13 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="light only">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Support platform case study</title>
+<title>Support platform: designing an AI Assistant agents can trust</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Case study: a support platform redesign and a Case Assistant that proposes a plan agents can check, accept and run.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Support platform: designing an AI Assistant agents can trust">
+<meta property="og:description" content="Case study: a support platform redesign and a Case Assistant that proposes a plan agents can check, accept and run.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%2317573f%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Arial,sans-serif%27 font-size=%2728%27 font-weight=%27700%27 fill=%27white%27 text-anchor=%27middle%27%3ESK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
@@ -14,8 +20,8 @@
   <nav class="nav" aria-label="Main"><a class="me" href="index.html">Stela Kichukova</a><div><a href="index.html#work" aria-current="page">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></div></nav>
   <header class="top">
     <a class="back" href="index.html#work">Back to work</a>
-    <h1>Support platform: from a crowded dashboard to an AI Assistant</h1>
-    <p class="lead">How a support tool was made easier to read, and why its next phase became an AI Assistant that prepares each case for a person to approve.</p>
+    <h1>Support platform: designing an AI Assistant agents can trust</h1>
+    <p class="lead">How a support tool’s next phase became an AI Assistant that prepares each case for a person to approve, and the decisions that made agents willing to trust it.</p>
     <dl class="meta">
       <div><dt>Role</dt><dd>Lead designer</dd></div>
       <div><dt>Years</dt><dd>2024 to 2026</dd></div>
@@ -34,6 +40,7 @@
   <h2>Context</h2>
   <p>The support platform is the tool support and operations teams use to look into a customer’s account and resolve their case. More than 1,200 employees work in it. I led the design as part of the design team, working with product managers, developers and the agents themselves.</p>
   <p>I learned what agents needed through discussions and regular meetings with some of them, and from the documentation behind each process. The goal was simple: help agents find what they need without searching, so each case takes less time.</p>
+  <p>The header redesign came first and made room on the page. Most of this case study is about what came next: the AI Assistant.</p>
 </section>
 
 <section class="read">
@@ -94,8 +101,8 @@
     </figure>
     <figure>
       <p class="vlabel yes">Final</p>
-      <button class="shot" type="button"><img src="img/cv-final.jpg" alt="Final layout: summary, key artifacts expanded, then a five-step plan, Accept and run, sources and feedback"></button>
-      <figcaption>Summary, then key artifacts, then the plan. Each step says whether it runs automatically or needs an agent. Sources sit just above the action, feedback at the bottom.</figcaption>
+      <button class="shot" type="button"><img src="img/cv-final.jpg" alt="Final layout: summary, key artifacts expanded, a five-step plan, sources, then Accept and run and Provide feedback"></button>
+      <figcaption>Summary, then key artifacts, then the plan with the reply to the player. Sources and a note on how the plan runs sit just above the action, feedback at the bottom.</figcaption>
     </figure>
   </div>
 </section>
@@ -105,11 +112,11 @@
     <p class="num" id="d4">Decision 4</p>
     <h3>Earn trust first, add actions later</h3>
     <p>Issuing a credit or editing the proposed reply to the customer could eventually happen inside the AI Assistant too. Together with product management, we postponed those actions until the model was better trained and the support team trusted it.</p>
-    <p>At launch there is one action: approve the plan. Automated steps then run, and manual steps stay with the agent. Every action is logged to the audit notes.</p>
+    <p>At launch there is one action: approve the plan. If every step can run automatically, Accept &amp; run starts it; if any step needs a person, the agent follows the plan manually. Every action is logged to the audit notes.</p>
     <p>To build that trust, I also proposed two additions:</p>
     <ul>
-      <li><b>Sources,</b> placed right above Accept &amp; run, so agents can check where each piece of information comes from before they approve.</li>
-      <li><b>Feedback on answers,</b> a quick “Was this helpful?” and a link to give detailed feedback, so agents can tell us when the AI Assistant is wrong and help train the model.</li>
+      <li><b>Sources,</b> placed just before Accept &amp; run, so agents can check where each piece of information comes from before they approve.</li>
+      <li><b>Feedback on answers,</b> a “Provide feedback” option, so agents can tell us when the AI Assistant is wrong and help train the model.</li>
     </ul>
     <p>Both shipped with the first release.</p>
     <div class="tc"><div><b>What it gave</b>A safe first version people would actually use.</div><div><b>What it cost</b>Some steps still happen outside the AI Assistant, for now.</div></div>
@@ -134,11 +141,18 @@
 <section class="read">
   <h2>Outcome</h2>
   <p>The collapsible header and the AI Assistant both shipped. Agents get a compact view with more room for the information they work with, and an AI Assistant that prepares the case and a plan for them to approve.</p>
+  <p class="mute">The product team tracked usage and handling time after launch. I no longer have access to those numbers, so I’ve left them out rather than guess.</p>
 </section>
 
 <section class="read">
   <h2>What I’d take forward</h2>
   <p>My first instinct was to give the AI Assistant every action from day one: issue credits, edit replies, run every step. Launching with a single “approve the plan” action instead taught me that a smaller first version people trust is worth more than a complete one they avoid. The bigger vision is still there; the next features will come as people learn to trust the AI Assistant.</p>
+</section>
+
+<section class="read">
+  <h2>Try the flow</h2>
+  <p>A clickable recreation of the Case Assistant, with fictional data: from the case tool to a resolved ticket. The design assumes the AI will sometimes be wrong: nothing runs without approval, and every answer shows its sources. A “What I’d add next” switch shows what I’d explore after launch: how confident the AI Assistant is, and editing or rejecting the plan. You can also see what happens when a step fails, which shipped with the product.</p>
+  <a class="proto" href="prototype.html"><span class="mute">Prototype · clickable, with fictional data</span><b>Try the Case Assistant prototype</b><span>Four cases: one that runs automatically, one where a step fails, one with manual steps, and one it doesn’t cover yet.</span></a>
 </section>
 
 <section class="next">
