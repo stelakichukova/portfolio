@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disputes case study</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Case study: turning a manual, one-at-a-time dispute evidence process into a tool that generates evidence in bulk.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Disputes case study">
+<meta property="og:description" content="Case study: turning a manual, one-at-a-time dispute evidence process into a tool that generates evidence in bulk.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%2317573f%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Arial,sans-serif%27 font-size=%2728%27 font-weight=%27700%27 fill=%27white%27 text-anchor=%27middle%27%3ESK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="in">
+  <nav class="nav" aria-label="Main"><a class="me" href="index.html">Stela Kichukova</a><div><a href="index.html#work" aria-current="page">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></div></nav>
+  <header class="top">
+    <a class="back" href="index.html#work">Back to work</a>
+    <h1>Disputes: from screenshots to one click</h1>
+    <p class="lead">How a manual, one-at-a-time evidence process was turned into a tool that fills in the document, checks it and handles several disputes at once.</p>
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Sole designer</dd></div>
+      <div><dt>Year</dt><dd>2026</dd></div>
+      <div><dt>Users</dt><dd>Risk Ops team</dd></div>
+      <div><dt>Scope</dt><dd>Built from scratch</dd></div>
+    </dl>
+  </header>
+  <figure>
+    <button class="shot" type="button"><img src="img/disputes-table.jpg" alt="Disputes for one customer: five chargebacks and retrievals with reason, status, amount, transaction, payment method and reply-by dates; two selected and a Generate template button"></button>
+    <figcaption>All of a customer’s disputes in one table, with reply-by dates highlighted. Recreated with fictional data; select any screen to enlarge it.</figcaption>
+  </figure>
+</div>
+
+<main class="in body">
+<section class="read">
+  <h2>Context</h2>
+  <p>When a customer disputes a payment, the payment processor asks for evidence: who the customer is, how they paid, what they did with the money. Risk Ops have a deadline to reply, and every dispute they lose is money lost.</p>
+  <p>I was the only designer on the project. I learned the process through regular meetings with the Risk Ops team and the documentation behind each processor’s requirements, and worked with developers on what data the tool could reach.</p>
+</section>
+
+<section>
+  <h2 class="read">Before and after</h2>
+  <div class="ba">
+    <div>
+      <h4>Before</h4>
+      <p class="sub">Manual, for every dispute, one at a time</p>
+      <ol>
+        <li>Open several tools to find the customer’s data</li>
+        <li>Take screenshots and copy details by hand</li>
+        <li>Write the evidence document from scratch</li>
+        <li>Submit it to the payment processor</li>
+      </ol>
+      <p class="loop">Then start again for the next dispute.</p>
+    </div>
+    <div class="after">
+      <h4>After</h4>
+      <p class="sub">Automated, for one dispute or many at once</p>
+      <ol>
+        <li>Select one or more disputes</li>
+        <li>Choose a template for the processor</li>
+        <li>The document is generated with the data filled in</li>
+        <li>AI checks it, then the agent submits</li>
+      </ol>
+      <p class="loop">Disputes below a set amount are handled automatically.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="read d">
+    <p class="num">Decision 1</p>
+    <h3>Templates that fill themselves</h3>
+    <p>Every processor wants evidence in its own format. Instead of writing each response, agents choose the processor, product, dispute reason and template. The preview shows exactly which fields the tool will fill in, and the text stays editable after it’s generated.</p>
+    <p>The team can add and edit templates for each payment processor themselves. The first release supports three main processors, with more planned in the next phases.</p>
+    <div class="tc"><div><b>What it gave</b>No more screenshots or copying, and one document for several selected disputes.</div><div><b>What it cost</b>Templates need to be kept up to date by the team.</div></div>
+  </div>
+  <figure>
+    <button class="shot" type="button"><img src="img/disp-gen-crop.jpg" alt="Generate dispute evidence dialog: processor, product, dispute reason and template on the left; a preview of the processor response with highlighted placeholders on the right"></button>
+    <figcaption>Placeholders show what will be filled in from the customer’s data.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="side">
+    <div class="read d">
+      <p class="num">Decision 2</p>
+      <h3>An AI check before anything leaves</h3>
+      <p>Automation makes mistakes faster too. A wrong user ID or a missing file can lose a dispute, so before submitting, AI checks the document against the dispute record and the customer’s account.</p>
+      <p>Issues block submission and link straight to the text or the missing attachment. Warnings, like a date that differs by time zone, are shown but don’t block. What passed is listed too, so agents can see what was checked.</p>
+    </div>
+    <figure class="wide" style="margin-top:0">
+      <button class="shot" type="button"><img src="img/cv-check.jpg" alt="AI check before submitting: two issues (user ID mismatch, missing proof of address), one warning (transaction date differs) and six passed checks; submit disabled until issues are fixed"></button>
+    </figure>
+  </div>
+</section>
+
+<section class="read">
+  <div class="d">
+    <p class="num">Decision 3</p>
+    <h3>No person needed for small disputes</h3>
+    <p>Together with developers and stakeholders, we agreed that disputes below a set amount are handled fully automatically. Agents spend their time on the cases where their judgment matters.</p>
+  </div>
+</section>
+
+<section class="read">
+  <h2>Repayments</h2>
+  <p>In the same area, I designed a repayments list for each customer, where agents can debit the amount owed and unblock the account, so the customer can play again quickly.</p>
+</section>
+
+<section class="read">
+  <h2>Outcome</h2>
+  <p>Evidence that took screenshots, copying and writing for every single dispute is now generated, checked and submitted from one place, for several disputes at once.</p>
+  <blockquote>The tool saves a lot of time and is easier to work with than the old manual process.<cite>Feedback from the Risk Ops team</cite></blockquote>
+</section>
+
+<section class="next">
+  <p class="mute" style="margin-bottom:8px">Next case study</p>
+  <h2><a href="fcc.html">AML investigation: from a spreadsheet to a user ID</a></h2>
+</section>
+</main>
+<footer><div class="in">Stela Kichukova, 2026. Screens are recreated with fictional data and simplified to protect confidential information.</div></footer>
+<script src="site.js"></script>
+</body>
+</html>

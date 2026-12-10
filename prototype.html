@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype: Case Assistant, recreated</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A clickable recreation of the Case Assistant flow, from the case tool to a resolved ticket, with fictional data.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Prototype: Case Assistant, recreated">
+<meta property="og:description" content="A clickable recreation of the Case Assistant flow, from the case tool to a resolved ticket, with fictional data.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%2317573f%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Arial,sans-serif%27 font-size=%2728%27 font-weight=%27700%27 fill=%27white%27 text-anchor=%27middle%27%3ESK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+/* page */
+.pt-wrap{max-width:1400px;margin:0 auto;padding:0 clamp(12px,3vw,32px)}
+.pt-intro{padding:0 0 28px}
+.pt-intro .lead{margin:0 0 24px;max-width:760px}
+.try{margin:0;padding:0;list-style:none;font-size:15px;line-height:1.5;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:1100px){.try{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.try li{padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--mute)}
+.try b{display:block;font-weight:600;color:var(--ink);margin-bottom:4px}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;background:#fff}
+.seg button{border:0;background:none;padding:8px 14px;border-radius:7px;font:500 14px Inter,sans-serif;color:var(--mute);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.seg button.nxbtn[aria-pressed=true]{background:#8a5a00}
+.bar .hint{font-size:14px;color:var(--mute)}
+.bar .sp{margin-left:auto;display:flex;gap:8px}
+.lnk{border:0;background:none;font:500 14px Inter,sans-serif;color:var(--blue);cursor:pointer;text-decoration:underline;text-underline-offset:.2em;padding:6px 4px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:28px}
+.notes h3{font-size:19px;margin-bottom:8px}.notes p{font-size:17px;color:var(--mute)}
+.mobile-note{display:none;font-size:14px;color:var(--mute);margin:0 0 10px}
+@media(max-width:900px){.pt-intro,.notes{grid-template-columns:1fr}.mobile-note{display:block}}
+
+/* app frame */
+.frame{border:1px solid var(--line);border-radius:14px;overflow:auto;box-shadow:0 24px 60px -40px rgba(15,40,30,.5);background:#fff}
+.app{font:14px/1.45 Roboto,Inter,system-ui,sans-serif;color:#1f2421}
+.app button{font-family:inherit}
+/* external case tool (skeleton) */
+.ext{display:grid;grid-template-columns:280px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:760px;background:#f4f5f7}
+.ext-top{grid-column:1/-1;display:flex;align-items:center;gap:14px;background:#2b3440;color:#e9edf2;padding:12px 18px;font-weight:500}
+.ext-top small{color:#9aa6b4;font-weight:400}
+.ext-list{background:#fff;border-right:1px solid #e3e6ea;padding:10px 0}
+.ext-list h4{margin:4px 16px 8px;font:500 12px Roboto,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#7a8490}
+.tk{display:block;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;padding:12px 16px;cursor:pointer;color:inherit}
+.tk:hover{background:#f6f7f9}.tk[aria-current=true]{background:#eef2f7;border-left-color:#2b3440}
+.tk b{display:block;font-weight:500}.tk small{color:#7a8490}
+.ext-main{padding:22px 26px}
+.sk{display:block;height:10px;border-radius:6px;background:#e4e7eb;margin:8px 0}
+.ext-card{background:#fff;border:1px solid #e3e6ea;border-radius:8px;padding:18px 20px;margin-bottom:14px}
+.ext-head{display:flex;align-items:flex-start;gap:16px}
+.ext-head h2{font:500 20px Roboto,sans-serif;margin:0 0 4px;letter-spacing:0}
+.ext-head .tmeta{color:#7a8490;font-size:13px}
+.cabtn{margin-left:auto;flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;background:#1b6b4a;color:#fff;border:0;border-radius:6px;padding:10px 16px;font-weight:500;font-size:14px;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.cabtn:hover{background:#14563b}
+.cabtn .spark,.ca-ic .spark{width:16px;height:16px}
+.msg{background:#f7f8fa;border-radius:8px;padding:12px 14px;margin-top:14px}
+.msg small{color:#7a8490;display:block;margin-bottom:4px}
+.pulse{animation:pl 1.6s ease-in-out 3}
+@keyframes pl{50%{box-shadow:0 0 0 6px rgba(27,107,74,.18)}}
+
+/* support console */
+.sc{display:grid;grid-template-columns:200px minmax(0,1fr) 380px;grid-template-rows:auto 1fr;min-height:760px;background:#f5f6f5}
+.sc-top{grid-column:1/-1;display:flex;align-items:center;background:#1f6b4c;color:#fff;padding:0 16px;height:52px;gap:28px}
+.sc-top b{font-weight:500;font-size:17px;display:flex;align-items:center;gap:8px}
+.sc-top nav{display:flex;gap:4px;height:100%}
+.sc-top nav span{display:flex;align-items:center;padding:0 12px;font-size:13px;font-weight:500;letter-spacing:.04em;color:#d6e8de;border-bottom:3px solid transparent}
+.sc-top nav span.on{color:#fff;border-bottom-color:#fff}
+.sc-top .search{margin-left:auto;background:#fff;color:#8a948e;border-radius:4px;padding:7px 12px;width:260px;font-size:13px}
+.sc-nav{background:#fff;border-right:1px solid #e1e5e2;padding:14px 8px}
+.sc-nav h4{margin:0 8px 8px;font:500 12px Roboto,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#6d7771}
+.sc-nav span{display:block;padding:8px 10px;border-radius:4px;color:#333}
+.sc-nav span.on{background:#e3f0e9;color:#14563b;font-weight:500}
+.sc-main{padding:16px 18px;min-width:0}
+.pc{background:#fff;border:1px solid #e1e5e2;border-radius:6px;margin-bottom:14px}
+.pc-h{display:flex;align-items:center;gap:14px;padding:14px 16px}
+.av{width:44px;height:44px;border-radius:50%;background:#e3f0e9;color:#1f6b4c;display:grid;place-items:center;font-weight:500}
+.pc-h h3{font:500 17px Roboto,sans-serif;margin:0;letter-spacing:0}
+.pc-h .sub{color:#6d7771;font-size:12.5px}
+.chips{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 10px;font-size:12.5px;border:1px solid transparent}
+.chip.red{border-color:#c62828;color:#c62828}.chip.green{background:#e3f0e9;color:#1f5a40}.chip.gold{background:#fdf3d6;border-color:#e8cf7a;color:#6b5100}
+.more{margin-left:auto;border:0;background:none;color:#1f6b4c;font-weight:500;font-size:13px;letter-spacing:.04em;cursor:pointer;padding:6px 8px}
+.pc-x{border-top:1px solid #e1e5e2}
+.tabs{display:flex;gap:4px;padding:0 12px;border-bottom:1px solid #e1e5e2}
+.tabs span{padding:12px 12px;font-size:13px;font-weight:500;letter-spacing:.04em;color:#6d7771}
+.tabs span.on{color:#1f6b4c;box-shadow:inset 0 -2px #1f6b4c}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px;padding:6px 16px 10px}
+.grid3 div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px;padding:9px 0;border-bottom:1px solid #eef1ef;font-size:13px}
+.grid3 dt{color:#6d7771}.grid3 dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.sel{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.sel div{position:relative;background:#fff;border:1px solid #c9d1cc;border-radius:4px;padding:10px 12px;font-size:14px}
+.sel div small{position:absolute;top:-8px;left:8px;background:#f5f6f5;padding:0 4px;font-size:11.5px;color:#6d7771}
+.sel div::after{content:"▾";position:absolute;right:12px;color:#6d7771}
+.wd-h{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#f0f4f1;border-bottom:1px solid #e1e5e2;border-radius:6px 6px 0 0}
+.wd-h b{font-weight:500}.wd-h small{color:#6d7771}.wd-h a{margin-left:auto;color:#1f6b4c;font-size:12.5px;font-weight:500;text-decoration:none;letter-spacing:.04em}
+.tb{width:100%;border-collapse:collapse;font-size:13px}
+.tb th{text-align:left;font-weight:500;color:#6d7771;padding:8px 14px;border-bottom:1px solid #e1e5e2}
+.tb td{padding:9px 14px;border-bottom:1px solid #eef1ef}
+.tb tr:last-child td{border-bottom:0}
+.tb .mono{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#555}
+.tb tr.new td{background:#eef7f1;animation:fl 1.2s ease-out}
+@keyframes fl{from{background:#c9ead6}}
+.st{display:inline-block;padding:1px 8px;border-radius:4px;font-size:12px}
+.st.ok{background:#e3f0e9;color:#1f5a40}.st.pend{background:#fdf1dc;color:#8a5a00}.st.no{background:#fde7e7;color:#b3261e}.st.grey{background:#eee;color:#555}
+.pos{color:#1f7a4d}.neg{color:#333}
+/* case assistant panel */
+.ca{background:#fff;border-left:1px solid #e1e5e2;display:flex;flex-direction:column;min-height:0}
+.ca-h{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #e1e5e2}
+.ca-ic{width:34px;height:34px;border-radius:8px;background:#1f6b4c;color:#fff;display:grid;place-items:center}
+.ca-h b{display:block;font-weight:500;font-size:15px}.ca-h small{color:#6d7771;font-size:12px}
+.ai{margin-left:auto;background:#e3f0e9;color:#1f5a40;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:500}
+.ca-b{padding:14px;flex:1;overflow:auto}
+.lab{font:500 12px Roboto,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#6d7771;margin:0 0 6px}
+.lab small{text-transform:none;letter-spacing:0;font-size:12px;margin-left:6px}
+.box{border:1px solid #e1e5e2;border-radius:6px;margin:12px 0}
+.box>button{display:flex;align-items:center;width:100%;border:0;background:none;padding:10px 12px;cursor:pointer;text-align:left}
+.box>button .lab{margin:0}
+.chev{width:20px;height:20px;flex:none;color:#55605a;transition:transform .2s}
+.box>button .chev{margin-left:auto}
+.box[open]>button .chev,.more[aria-expanded=true] .chev{transform:rotate(180deg)}
+.more{display:inline-flex;align-items:center;gap:4px}.more .chev{color:#1f6b4c;width:18px;height:18px}
+.plan li.man::before{background:#8a5a00}
+.box .in2{display:none;padding:0 12px 10px;border-top:1px solid #eef1ef}
+.box[open] .in2{display:block}
+.box ul{margin:8px 0 0;padding-left:18px}.box li{margin:4px 0}
+.plan{background:#f3f9f6;border:1px solid #cfe5da;border-radius:6px;padding:12px;margin:12px 0}
+.plan ol{list-style:none;margin:8px 0 0;padding:0;counter-reset:p}
+.plan li{position:relative;padding:0 0 12px 34px;counter-increment:p}
+.plan li::before{content:counter(p);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:#1f6b4c;color:#fff;display:grid;place-items:center;font-size:12.5px;font-weight:500}
+.plan li.busy::before{content:"";box-sizing:border-box;background:#fff;border:2.5px solid #cfe5da;border-top-color:#1f6b4c;border-right-color:#1f6b4c;animation:spin .8s linear infinite}
+.plan li.done::before{content:"✓";font-size:13px;animation:pop .25s ease-out}
+@keyframes pop{from{transform:scale(.6)}}
+.plan li.fail::before{content:"!";background:#b3261e}
+.plan li.off>b,.plan li.off>p,.plan li.off>.tag,.plan li.off::before{opacity:.5}.plan li.off>b{text-decoration:line-through}
+.plan li b{font-weight:500;display:block}
+.plan li p{margin:1px 0 5px;color:#55605a;font-size:13px}
+.tag{display:inline-block;border-radius:4px;padding:1px 8px;font-size:12px}
+.tag.auto{background:#e1f0e7;color:#1f5a40}.tag.man{background:#ececec;color:#444}
+.reply{background:#fff;border:1px solid #d7e2dc;border-radius:6px;padding:9px 10px;font-size:13px;margin-top:6px;white-space:pre-line}
+.copy{margin-top:6px;border:1px solid #c9d1cc;background:#fff;border-radius:4px;padding:4px 10px;font-size:12.5px;cursor:pointer;color:#1f6b4c;font-weight:500}
+.fine{font-size:12.5px;color:#6d7771;margin:10px 0}
+.run{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#1f6b4c;color:#fff;border:0;border-radius:4px;padding:11px;font-weight:500;letter-spacing:.06em;cursor:pointer;font-size:14px;box-shadow:0 2px 2px rgba(0,0,0,.12)}
+.run:hover{background:#14563b}.run:disabled{opacity:.5;cursor:not-allowed}
+.info{display:flex;gap:10px;background:#eef3f8;border:1px solid #cfdbe8;border-radius:6px;padding:10px 12px;font-size:13px;color:#22374d;margin:10px 0}
+.info b{font-weight:500}
+.info>span:first-child{flex:none}
+.still .fade:not(.pc-x),.still .pulse,.still .shim{animation:none}
+.ok-msg{background:#e7f4ec;border:1px solid #b9dcc8;border-radius:6px;padding:12px;margin-bottom:12px;color:#1b4d36}
+.ok-msg b{display:block;font-weight:500;font-size:15px;margin-bottom:2px}
+.err{background:#fdecea;border-radius:6px;padding:8px 10px;font-size:13px;color:#7a1c16;margin:4px 0}
+.err .row{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
+.sbtn{border:1px solid #c9d1cc;background:#fff;border-radius:4px;padding:4px 10px;font-size:12.5px;cursor:pointer;color:#1f2421}
+.sbtn.pri{background:#1f6b4c;border-color:#1f6b4c;color:#fff}
+.ca-f{border-top:1px solid #e1e5e2;padding:10px 14px;display:flex;align-items:center;gap:8px;font-size:13px;color:#55605a}
+.ca-f .th{width:30px;height:30px;border-radius:50%;border:1px solid #c9d1cc;background:#fff;cursor:pointer;display:grid;place-items:center;color:#444;padding:0}.ca-f .th svg{width:15px;height:15px}
+.ca-f .th[aria-pressed=true]{background:#e3f0e9;border-color:#1f6b4c}
+.ca-f a{margin-left:auto;color:#1f6b4c;font-weight:500;text-decoration:none}
+.load{padding:6px 0}
+.shim{height:11px;border-radius:6px;margin:10px 0;background:linear-gradient(90deg,#eef1ef 25%,#e0e6e2 37%,#eef1ef 63%);background-size:400% 100%;animation:sh 1.3s ease infinite}
+@keyframes sh{0%{background-position:100% 50%}100%{background-position:0 50%}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.center{text-align:center;padding:18px 6px}
+.center .ic{width:52px;height:52px;border-radius:50%;background:#eee;display:grid;place-items:center;margin:0 auto 12px;font-weight:700;color:#555;font-size:20px}
+.center h4{font:500 16px Roboto,sans-serif;margin:0 0 8px}
+.center p{color:#55605a;font-size:13.5px}
+.covers{background:#f4f5f4;border-radius:6px;padding:12px 14px;text-align:left;font-size:13.5px}
+.covers ul{margin:6px 0 0;padding-left:18px}
+/* "what I'd add next" layer */
+.nx{position:relative;outline:2px dashed #d59a1c;outline-offset:3px;border-radius:6px;background:#fffaf0}
+.nx::before{content:"Next";position:absolute;top:-10px;right:8px;background:#8a5a00;color:#fff;font:600 10.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:4px}
+.conf{padding:8px 10px;margin:10px 0 12px;font-size:13px}
+.conf b{font-weight:500}
+.edit{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#55605a;margin-top:4px}
+.edit input{accent-color:#1f6b4c}
+.rjx{margin:12px 0;padding:10px}
+.rjx label{display:flex;gap:6px;align-items:center;font-size:13px;margin:4px 0}
+.audit{margin:12px 0;padding:10px;font-size:12.5px}
+.audit ul{list-style:none;margin:6px 0 0;padding:0}.audit li{display:grid;grid-template-columns:46px 1fr;gap:6px;padding:3px 0}
+.audit time{color:#6d7771}
+.fade{animation:fd .35s ease-out}@keyframes fd{from{opacity:0;transform:translateY(4px)}}
+/*fb*/
+.replyact{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.replyact .copy.nx{outline-offset:2px}.replyact .copy.nx::before{display:none}
+.replyin{width:100%;font:13px/1.45 Roboto,Inter,sans-serif;border:1px solid #c9d1cc;border-radius:4px;padding:8px 10px;resize:vertical;margin:4px 0 8px}
+
+.planhead{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.edited{margin-left:auto;text-transform:none;letter-spacing:0;font-size:12px;font-weight:500;color:#8a5a00;padding:1px 8px}
+.edited.nx::before{display:none}
+.lnkmini{border:0;background:none;padding:0;font:inherit;color:#1f6b4c;text-decoration:underline;cursor:pointer}
+
+/* responsive app: desktop sizes only */
+.app{min-width:940px}
+.tbw{overflow-x:auto}
+.tb td.pos,.tb td.neg{white-space:nowrap}
+.sc-top .search{flex:0 1 260px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:1240px){.sc{grid-template-columns:minmax(0,1fr) 360px}.sc-nav{display:none}.sc-top{gap:16px}.grid3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1100px){.sc-top .search{flex-basis:170px}.tb .h2{display:none}.ext{grid-template-columns:240px minmax(0,1fr)}}
+.mobile-note{display:none;font-size:14px;color:var(--mute);margin:0 0 10px}
+@media(max-width:1000px){.mobile-note{display:block}}
+
+/* feedback */
+.ca{position:relative;overflow:hidden}
+.fbbtn{border:0;background:none;padding:2px 0;font-size:14px;font-weight:500;color:#1f6b4c;cursor:pointer}
+.fbbtn:hover{text-decoration:underline;text-underline-offset:.2em}
+.fbdone{color:#1f5a40;font-weight:500}
+.fbscrim{position:absolute;inset:0;background:rgba(20,30,25,.18);z-index:4}
+.fbp{position:absolute;left:0;right:0;bottom:0;z-index:5;background:#fff;border-top:1px solid #e1e5e2;border-radius:12px 12px 0 0;box-shadow:0 -12px 30px -12px rgba(15,40,30,.35);padding:16px 16px 14px}
+.fbp.up{animation:slideup .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes slideup{from{transform:translateY(100%)}}
+.fbt{font-weight:500;font-size:15px;margin:0 0 10px}
+.thumbs{display:flex;gap:8px;margin-bottom:12px}
+.thb{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #c9d1cc;background:#fff;border-radius:6px;padding:9px;cursor:pointer;color:#33403a;font-size:13.5px}
+.thb svg{width:16px;height:16px}
+.thb.on{border-color:#1f6b4c;background:#e3f0e9;color:#14563b;font-weight:500}
+.fbl{display:block;font-size:12.5px;font-weight:500;color:#33403a;margin:0 0 6px}
+.fbl .req{color:#b3261e;font-weight:400}.fbl .opt{color:#6d7771;font-weight:400}
+.fbchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.fbchip{border:1px solid #c9d1cc;background:#fff;border-radius:999px;padding:4px 11px;font-size:12.5px;cursor:pointer;color:#33403a}
+.fbchip.on{background:#1f6b4c;border-color:#1f6b4c;color:#fff}
+.fbp textarea{width:100%;font:13.5px/1.4 Roboto,Inter,sans-serif;border:1px solid #c9d1cc;border-radius:4px;padding:8px 10px;resize:vertical}
+.fbp textarea:focus{outline:2px solid #1f6b4c;outline-offset:-1px;border-color:#1f6b4c}
+.fbact{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.fbact .sbtn{padding:7px 14px;font-size:13px}.sbtn:disabled{opacity:.45;cursor:not-allowed}
+/* next: step actions */
+.stepact{display:inline-flex;gap:6px;margin-left:-4px;margin-top:2px;padding:2px 4px;vertical-align:middle;outline-offset:2px}
+.stepact.nx::before{display:none}
+.mini{border:1px solid #c9d1cc;background:#fff;border-radius:4px;padding:1px 8px;font-size:12px;cursor:pointer;color:#1f6b4c;font-weight:500}
+.mini:hover{border-color:#1f6b4c}
+.amt{margin-top:8px;padding:8px 10px}
+.amt label{font-size:12.5px;font-weight:500;color:#33403a}
+.amtrow{display:flex;align-items:center;gap:6px;margin-top:4px}
+.amtrow .cur{color:#55605a}
+.amtrow input{width:90px;font:14px Roboto,Inter,sans-serif;border:1px solid #c9d1cc;border-radius:4px;padding:5px 8px}
+@media(prefers-reduced-motion:reduce){.fbp.up{animation:none}.shim,.plan li.busy::before,.plan li.done::before,.pulse,.fade,.tb tr.new td{animation:none}}
+</style>
+</head>
+<body>
+<div class="in">
+  <nav class="nav" aria-label="Main"><a class="me" href="index.html">Stela Kichukova</a><div><a href="index.html#work" aria-current="page">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></div></nav>
+  <header class="top" style="padding-bottom:0">
+    <a class="back" href="support-platform.html">Back to the case study</a>
+    <h1>Prototype: the Case Assistant, recreated</h1>
+    <div class="pt-intro">
+      <p class="lead">A clickable recreation of the shipped flow, from the case tool to a resolved ticket, with fictional data. Switch to “What I’d add next” to see the ideas I’d explore after launch.</p>
+      <ul class="try">
+        <li><b>CASE-101 · Missing bonus</b> Every step is automated, so the agent can accept and run the plan.</li>
+        <li><b>CASE-102 · Missing VIP bonus</b> Some steps need a person, so the plan is followed manually.</li>
+        <li><b>CASE-103 · Disputed card deposit</b> Not covered yet; the agent works with the widgets instead.</li>
+        <li><b>CASE-104 · Missing cashback</b> A step fails while the plan runs. The Case Assistant stops, and the agent finishes the rest manually.</li>
+      </ul>
+    </div>
+  </header>
+</div>
+
+<div class="pt-wrap">
+  <div class="bar">
+    <div class="seg" role="group" aria-label="Version"><button type="button" id="mShip" aria-pressed="true">As shipped</button><button type="button" id="mNext" class="nxbtn" aria-pressed="false">What I’d add next</button></div>
+    <span class="hint" id="mHint">The flow as it was released.</span>
+    <div class="sp"><button class="lnk" type="button" id="toTool">Back to the case tool</button></div>
+  </div>
+    <p class="mobile-note">The prototype is designed for desktop screens. On a phone, scroll sideways inside the frame.</p>
+  <div class="frame"><div class="app" id="app"></div></div>
+  <p class="fine" style="font-family:Inter,sans-serif">Fictional players, cases and data. Screens are recreated and simplified to protect confidential information.</p>
+</div>
+
+<main class="in body">
+<section>
+  <h2>Ideas for after launch</h2>
+  <div class="notes">
+    <div><h3>Confidence you can see</h3><p>A short line on how sure the AI Assistant is and why, so agents know when to look closer before approving.</p></div>
+    <div><h3>Editing the plan</h3><p>Agents can change the bonus amount within the promotion limit, edit the reply, or reject the plan with a reason. The steps themselves stay as proposed.</p></div>
+    <div><h3>A playbook when it can’t help</h3><p>When a case type isn’t covered, a link to the playbook for that case, so agents who don’t know the process still have steps, checks and reply templates to follow.</p></div>
+  </div>
+</section>
+<section class="next">
+  <p class="mute" style="margin-bottom:8px">Where it comes from</p>
+  <h2><a href="support-platform.html">Support platform: designing an AI Assistant agents can trust</a></h2>
+</section>
+</main>
+<footer><div class="in">Stela Kichukova, 2026. A recreated prototype with fictional data, built with AI tools.</div></footer>
+
+<script>
+(()=>{
+const SPARK='<svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 2l1.8 5.2L17 9l-5.2 1.8L10 16l-1.8-5.2L3 9l5.2-1.8zM18 13l.9 2.6 2.6.9-2.6.9L18 20l-.9-2.6-2.6-.9 2.6-.9z"/></svg>';
+const CASES={
+ 'CASE-101':{title:'Missing bonus',from:'Daniel Marsh',when:'Today, 09:41',msg:'Hi, I deposited €20 on Saturday with the WEEKEND50 code but never got my bonus. Can you check?',
+  p:{user:'daniel.marsh',name:'Daniel Marsh',id:'20591834',ini:'DM',reg:'Registered 02 Mar 2024',loc:'Manchester, UK · 1h ago',tier:'Silver',flags:0,email:'d.mar•••@mail.com',phone:'+44 7700 ••• 214',dob:'21 Jul 1991 (35)',country:'United Kingdom · EUR',last:'09 Dec 2026, 08:57'},
+  cat:['Promotions','Bonuses','Missing bonus'],
+  tx:[['TX-101','06 Dec 2026, 19:22','Deposit','Visa ••3381','+€20.00','Completed'],['TX-102','06 Dec 2026, 19:40','Bet placed','Sportsbook','−€20.00','Completed'],['TX-103','01 Dec 2026, 12:05','Withdrawal','Visa ••3381','−€80.00','Completed']],
+  bonus:[['WEEKEND50','06 Dec 2026','50% up to €25','Not credited','pend'],['WELCOME100','02 Mar 2024','100% up to €100','Completed','ok']],
+  summary:'Player reports that the <b>WEEKEND50</b> bonus wasn’t credited after a <b>€20 deposit</b> on 6 Dec. The deposit qualifies; the bonus wasn’t triggered because of a delay in the promotions service.',
+  art:['<b>Deposit TX-101</b> – €20.00 by Visa ••3381 · 6 Dec, 19:22','<b>WEEKEND50 terms</b> – 50% up to €25 · min. deposit €20 · 5–7 Dec','<b>Bonus status</b> – opted in, not credited','<b>Bonus history</b> – no other bonus claimed this weekend'],
+  conf:['high','High confidence','All four checks agree with the promotion terms.'],
+  steps:[{t:'Confirm the deposit qualifies for WEEKEND50',d:'€20 deposit within the promotion dates, meets the €20 minimum.',a:1},
+         {t:'Issue a {AMT} bonus to the player',d:'Credited with the standard 10× wagering.',a:1,bonus:1},
+         {t:'Report the missed bonus to the promotions team',d:'Flags the delay so the cause can be fixed for other players.',a:1},
+         {t:'Reply to the player and resolve the ticket',d:'Uses the “Bonus credited” template.',a:1,reply:'Hi Daniel,\nThanks for your patience. Your WEEKEND50 bonus of {AMT} has now been added to your account, with the usual 10× wagering.\nBest regards,\nCustomer Support'}],
+  sources:6,amt:10,max:25,
+  done:'The {AMT} bonus is issued to the player and the ticket is resolved.'},
+ 'CASE-102':{title:'Missing VIP bonus',from:'Sofia Laine',when:'Today, 10:02',msg:'My VIP reload bonus for last week’s €1,000 deposit is missing. My manager said it would be there by now.',
+  p:{user:'sofia.laine',name:'Sofia Laine',id:'31877402',ini:'SL',reg:'Registered 14 Jan 2022',loc:'Helsinki, FI · 3h ago',tier:'Gold – VIP',flags:0,email:'s.lai•••@mail.com',phone:'+358 40 ••• 918',dob:'03 Nov 1986 (40)',country:'Finland · EUR',last:'09 Dec 2026, 07:12'},
+  cat:['Promotions','Bonuses','Missing bonus'],
+  tx:[['TX-201','04 Dec 2026, 21:10','Deposit','Bank transfer','+€1,000.00','Completed'],['TX-202','05 Dec 2026, 18:30','Bet settled (win)','Sportsbook','+€640.00','Completed'],['TX-203','28 Nov 2026, 10:44','Withdrawal','Bank transfer','−€500.00','Completed']],
+  bonus:[['VIPRELOAD20','04 Dec 2026','20% up to €200','Not credited','pend'],['VIPRELOAD20','20 Nov 2026','20% up to €200','Completed','ok']],
+  summary:'VIP player reports that the <b>VIPRELOAD20</b> bonus for a <b>€1,000 deposit</b> on 4 Dec is missing. The deposit qualifies for €200, but bonuses above <b>€100</b> need approval from a VIP manager.',
+  art:['<b>Deposit TX-201</b> – €1,000.00 by bank transfer · 4 Dec, 21:10','<b>VIPRELOAD20 terms</b> – 20% up to €200 · VIP players only','<b>Bonus status</b> – eligible, not credited','<b>Approval rule</b> – bonuses above €100 need a VIP manager'],
+  conf:['med','Medium confidence','The deposit qualifies, but the promotion terms changed on 1 Dec. Check the current limit.'],
+  steps:[{t:'Confirm the deposit qualifies for VIPRELOAD20',d:'€1,000 deposit, player is VIP Gold.',a:1},
+         {t:'Ask the VIP manager to approve a {AMT} bonus',d:'Bonuses above €100 can’t be issued automatically.',a:0},
+         {t:'Issue the {AMT} bonus after approval',d:'Use the bonus tool once approval is in Audit Notes.',a:0,bonus:1},
+         {t:'Reply to the player',d:'Uses the “Bonus under review” template.',a:0,reply:'Hi Sofia,\nThanks for letting us know. We’re checking your VIP reload bonus now, and it will be added to your account within 24 hours.\nBest regards,\nCustomer Support'}],
+  sources:5,amt:200,max:200},
+ 'CASE-103':{title:'Disputed card deposit',from:'Tom Becker',when:'Today, 10:15',msg:'My bank says there’s a disputed payment on my card from your site. What happens to my account now?',
+  p:{user:'tom.becker',name:'Tom Becker',id:'44102935',ini:'TB',reg:'Registered 30 Aug 2025',loc:'Berlin, DE · 5h ago',tier:'Bronze',flags:1,email:'t.bec•••@mail.com',phone:'+49 151 ••• 7720',dob:'12 Feb 1995 (31)',country:'Germany · EUR',last:'09 Dec 2026, 05:31'},
+  cat:['Payments','Chargebacks','Disputed card deposit'],
+  tx:[['TX-301','02 Dec 2026, 22:47','Deposit','Mastercard ••5102','+€300.00','Disputed'],['TX-302','02 Dec 2026, 23:05','Bet placed','Casino','−€300.00','Completed']],
+  bonus:[['WELCOME100','30 Aug 2025','100% up to €100','Completed','ok']],
+  oos:1},
+ 'CASE-104':{title:'Missing cashback',from:'Mia Novak',when:'Today, 10:31',msg:'I should have got 10% cashback on last week’s casino losses, but nothing has arrived yet.',
+  p:{user:'mia.novak',name:'Mia Novak',id:'52310987',ini:'MN',reg:'Registered 11 May 2025',loc:'Ljubljana, SI · 30m ago',tier:'Silver',flags:0,email:'m.nov•••@mail.com',phone:'+386 41 ••• 552',dob:'08 Sep 1993 (33)',country:'Slovenia · EUR',last:'09 Dec 2026, 09:58'},
+  cat:['Promotions','Bonuses','Missing bonus'],
+  tx:[['TX-401','05 Dec 2026, 22:10','Casino round','Casino','−€80.00','Completed'],['TX-402','04 Dec 2026, 20:45','Casino round','Casino','−€40.00','Completed'],['TX-403','02 Dec 2026, 18:20','Deposit','Mastercard ••8810','+€150.00','Completed']],
+  bonus:[['CASHBACK10','08 Dec 2026','10% weekly cashback','Not credited','pend'],['WELCOME100','11 May 2025','100% up to €100','Completed','ok']],
+  summary:'Player reports that the <b>weekly cashback</b> for last week wasn’t credited. Net casino losses were <b>€120</b>, so she qualifies for <b>€12</b> under CASHBACK10.',
+  art:['<b>Net losses 1–7 Dec</b> – €120.00 in casino rounds','<b>CASHBACK10 terms</b> – 10% of net weekly losses · min. €50 losses','<b>Cashback status</b> – opted in, not credited','<b>Cashback history</b> – credited every week in November'],
+  conf:['high','High confidence','Losses, opt-in and promotion terms all match.'],
+  steps:[{t:'Confirm the player qualifies for CASHBACK10',d:'€120 net losses last week, above the €50 minimum.',a:1},
+         {t:'Credit €12 cashback to the player',d:'Credited as cash, with no wagering.',a:1,fail:1,failMsg:'The bonus service didn’t respond, so no cashback was credited.'},
+         {t:'Report the missed payout to the promotions team',d:'Flags the delay so the cause can be fixed for other players.',a:1},
+         {t:'Reply to the player and resolve the ticket',d:'Uses the “Cashback credited” template.',a:1,reply:'Hi Mia,\nThanks for your patience. Your weekly cashback of €12 has now been added to your account as cash.\nBest regards,\nCustomer Support'}],
+  sources:5,
+  failNext:'credit the cashback with the bonus tool, report the missed payout and send the reply from the case tool.'}
+};
+const UP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11H3V10zM7 10l4-8a3 3 0 0 1 3 3v4h6a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.6 21H7"/></svg>';
+const DOWN=UP.replace('<svg ','<svg style="transform:rotate(180deg)" ');
+const COVERS=['Missing bonus','Withdrawal pending','Documents requested','Login problems'];
+const AUTO_LIMIT=100;
+const CHEV='<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CHIPS=['Missing info','Wrong facts','Wrong plan','Unclear summary','Wrong case type'];
+let mode='ship',screen='tool',cur='CASE-101',S={};
+const app=document.getElementById('app');
+let T=[];const later=(f,ms)=>T.push(setTimeout(f,ms));const clear=()=>{T.forEach(clearTimeout);T=[]};
+const nx=()=>mode==='next';
+const eur=n=>'€'+(Number.isInteger(n)?n:n.toFixed(2));
+function fresh(){const c=CASES[cur];return{phase:'load',hdr:false,art:true,src:false,off:{},st:{},copied:null,reject:false,rejected:null,failed:false,resolved:false,amt:c.amt||0,editAmt:false,amtErr:'',fbOpen:false,fbAnim:false,fbDir:null,fbChips:[],fbText:'',fbSent:false,reply:null,editReply:false}}
+const fmt=s=>s.replace(/\{AMT\}/g,eur(S.amt));
+const replyText=s=>S.reply!=null?S.reply:fmt(s.reply);
+const isAuto=s=>s.a&&!(s.bonus&&S.amt>AUTO_LIMIT);
+
+function render(){screen==='tool'?tool():consoleView();document.getElementById('toTool').hidden=screen==='tool'}
+function tool(){const c=CASES[cur];
+ app.innerHTML=`<div class="ext"><div class="ext-top">Case management <small>External case tool · simplified</small></div>
+ <div class="ext-list"><h4>Open cases</h4>${Object.entries(CASES).map(([id,x])=>`<button class="tk" type="button" data-id="${id}" aria-current="${id===cur}"><b>${id} · ${x.title}</b><small>${x.from} · ${x.when}</small></button>`).join('')}
+ ${[1,2,3].map(()=>`<div style="padding:12px 16px"><span class="sk" style="width:70%"></span><span class="sk" style="width:45%"></span></div>`).join('')}</div>
+ <div class="ext-main"><div class="ext-card"><div class="ext-head"><div><h2>${cur} · ${c.title}</h2><div class="tmeta">${c.from} · ${c.when} · Priority normal</div></div>
+ <button class="cabtn pulse" type="button" id="openCA">${SPARK} Case Assistant</button></div>
+ <div class="msg"><small>Message from the player</small>${c.msg}</div></div>
+ <div class="ext-card"><span class="sk" style="width:30%"></span><span class="sk" style="width:90%"></span><span class="sk" style="width:80%"></span><span class="sk" style="width:60%"></span></div>
+ <div class="ext-card"><span class="sk" style="width:25%"></span><span class="sk" style="width:85%"></span><span class="sk" style="width:70%"></span></div></div></div>`;
+ app.querySelectorAll('.tk').forEach(b=>b.onclick=()=>{cur=b.dataset.id;tool()});
+ document.getElementById('openCA').onclick=()=>{screen='console';S=fresh();render();later(()=>{S.phase=CASES[cur].oos?'oos':'plan';consoleView()},2200)}}
+
+function header(c){const p=c.p;return `<div class="pc"><div class="pc-h"><div class="av">${p.ini}</div><div><h3>${p.user}</h3><div class="sub">Player ID ${p.id} · ${p.name} · ${p.reg}</div>
+ <div class="chips">${p.flags?`<span class="chip red">⚑ ${p.flags} fraud flag</span>`:''}<span class="chip green">⌖ ${p.loc}</span><span class="chip gold">★ ${p.tier}</span></div></div>
+ <button class="more" type="button" id="hdr" aria-expanded="${S.hdr}">${S.hdr?'LESS':'MORE DETAILS'}${CHEV}</button></div>
+ ${S.hdr?`<div class="pc-x fade"><div class="tabs"><span class="on">GENERAL INFO</span><span>ACCOUNT BALANCE</span><span>LIMITS</span><span>REFERRALS</span></div><dl class="grid3">
+ <div><dt>Full name</dt><dd>${p.name}</dd></div><div><dt>Player ID</dt><dd>${p.id}</dd></div><div><dt>Email</dt><dd>${p.email}</dd></div>
+ <div><dt>Phone</dt><dd>${p.phone}</dd></div><div><dt>Date of birth</dt><dd>${p.dob}</dd></div><div><dt>Country / currency</dt><dd>${p.country}</dd></div>
+ <div><dt>Registered</dt><dd>${p.reg.replace('Registered ','')}</dd></div><div><dt>Last login</dt><dd>${p.last}</dd></div></dl></div>`:''}</div>`}
+function widgets(c){const bIdx=c.steps?c.steps.findIndex(s=>s.bonus):-1;const issued=S.resolved&&bIdx>-1&&S.st[bIdx]==='done'&&!S.off[bIdx];
+ const tx=(issued?[['TX-104','09 Dec 2026, 10:21','Bonus credit','Promo '+c.bonus[0][0],'+'+eur(S.amt)+(Number.isInteger(S.amt)?'.00':''),'Completed',1]]:[]).concat(c.tx);
+ const bn=c.bonus.map((b,i)=>i===0&&issued?[b[0],b[1],b[2],'Credited','ok',1]:b);
+ return `<div class="sel"><div><small>Category</small>${c.cat[0]}</div><div><small>Subcategory</small>${c.cat[1]}</div><div><small>Issue type</small>${c.cat[2]}</div></div>
+ <div class="pc"><div class="wd-h"><b>Recent Wallet Transactions</b><small>Last 7 days · EUR</small><a href="#" onclick="return false">VIEW ALL</a></div>
+ <div class="tbw"><table class="tb"><thead><tr><th class="h1">Transaction ID</th><th>Date</th><th>Type</th><th class="h2">Method</th><th style="text-align:right">Amount</th><th>Status</th></tr></thead><tbody>
+ ${tx.map(r=>`<tr class="${r[6]?'new':''}"><td class="mono h1">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="h2">${r[3]}</td><td style="text-align:right" class="${r[4][0]==='+'?'pos':'neg'}">${r[4]}</td><td><span class="st ${r[5]==='Completed'?'ok':r[5]==='Disputed'?'no':'pend'}">${r[5]}</span></td></tr>`).join('')}</tbody></table></div></div>
+ <div class="pc"><div class="wd-h"><b>Bonuses</b><small>Last 90 days</small><a href="#" onclick="return false">VIEW ALL</a></div>
+ <div class="tbw"><table class="tb"><thead><tr><th>Promo code</th><th>Date</th><th>Offer</th><th>Status</th></tr></thead><tbody>
+ ${bn.map(r=>`<tr class="${r[5]?'new':''}"><td class="mono">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td><span class="st ${r[4]}">${r[3]}</span></td></tr>`).join('')}</tbody></table></div></div>`}
+
+function feedbackFooter(){if(S.phase==='load'||S.phase==='oos')return '';
+ return `<div class="ca-f">${S.fbSent?'<span class="fbdone">✓ Thank you for your feedback</span>':'<button class="fbbtn" type="button" id="fbOpen">Provide feedback</button>'}</div>`}
+function popover(){if(!S.fbOpen)return '';const down=S.fbDir==='down';const ok=S.fbDir&&(!down||S.fbText.trim());
+ return `<div class="fbscrim"></div><div class="fbp ${S.fbAnim?'up':''}" role="dialog" aria-label="Provide feedback">
+  <p class="fbt">How was the Case Assistant’s answer?</p>
+  <div class="thumbs"><button type="button" class="thb ${S.fbDir==='up'?'on':''}" data-dir="up" aria-pressed="${S.fbDir==='up'}">${UP}<span>Helpful</span></button><button type="button" class="thb ${down?'on':''}" data-dir="down" aria-pressed="${down}">${DOWN}<span>Not helpful</span></button></div>
+  ${down?`<p class="fbl">What went wrong?</p><div class="fbchips">${CHIPS.map(ch=>`<button type="button" class="fbchip ${S.fbChips.includes(ch)?'on':''}" data-chip="${ch}">${ch}</button>`).join('')}</div>`:''}
+  ${S.fbDir?`<label class="fbl" for="fbtxt">Comment ${down?'<span class="req">(required)</span>':'<span class="opt">(optional)</span>'}</label><textarea id="fbtxt" rows="3" placeholder="${down?'Tell us what should be different':'Anything else we should know?'}">${S.fbText.replace(/</g,'&lt;')}</textarea>`:''}
+  <div class="fbact"><button type="button" class="sbtn" id="fbCancel">Cancel</button><button type="button" class="sbtn pri" id="fbSubmit" ${ok?'':'disabled'}>Submit</button></div></div>`}
+
+let still=false,lastSig='';
+function consoleView(){const c=CASES[cur];const sig=[screen,cur,S.phase,S.manual,!!S.rejected,S.failAt,S.fbSent].join('|');const keep=still||sig===lastSig;lastSig=sig;still=false;const sx=scrollX,sy=scrollY,ob=app.querySelector('.ca-b'),bt=ob?ob.scrollTop:0;app.style.minHeight=app.offsetHeight+'px';
+ app.innerHTML=`<div class="sc"><div class="sc-top"><b>☺ Support Console</b><nav><span class="on">USER INFO</span><span>FRAUD TOOLS</span><span>EXTERNAL TOOLS</span></nav><span class="search">⌕ Search player ID, username, email</span></div>
+ <div class="sc-nav"><h4>Player</h4><span class="on">Overview</span><span>Transactions</span><span>Verifications</span><span>Audit Notes</span></div>
+ <div class="sc-main">${header(c)}${widgets(c)}</div>
+ <aside class="ca" aria-label="Case Assistant"><div class="ca-h"><span class="ca-ic">${SPARK}</span><div><b>Case Assistant</b><small>Case #${cur} · ${S.phase==='load'?'analysing…':'analysed just now'}</small></div><span class="ai">AI</span></div>
+ <div class="ca-b" aria-live="polite">${panel(c)}</div>${feedbackFooter()}${popover()}</aside></div>`;
+ app.classList.toggle('still',keep);app.style.minHeight='';const nb=app.querySelector('.ca-b');if(nb&&keep)nb.scrollTop=bt;if(keep)scrollTo(sx,sy);
+ S.fbAnim=false;wire(c)}
+
+function panel(c){
+ if(S.phase==='load')return `<div class="load"><p class="lab">Analysing the case…</p><div class="shim" style="width:95%"></div><div class="shim" style="width:80%"></div><div class="shim" style="width:88%"></div><div class="shim" style="width:60%;margin-top:26px"></div><div class="shim" style="width:92%"></div><div class="shim" style="width:75%"></div><div class="shim" style="width:85%;margin-top:26px"></div><div class="shim" style="width:70%"></div></div>`;
+ if(S.phase==='oos')return `<div class="center fade"><div class="ic">i</div><h4>This case type isn’t covered yet</h4><p>The Case Assistant can’t analyse <b>${c.cat[2]}</b> yet, so there’s no summary or plan for this case. Please review the case and resolve it manually using the widgets on this page.</p>
+  <div class="covers"><p class="lab">What the assistant covers today</p><ul>${COVERS.map(x=>`<li>${x}</li>`).join('')}</ul></div><p class="fine">More case types are being added.</p>
+  ${nx()?`<div class="nx" style="padding:10px;text-align:left;margin-top:14px"><p class="lab">Need help with this case?</p><p style="margin:4px 0 0;font-size:13px">Follow the <a href="#" onclick="return false" style="color:#1f6b4c;font-weight:500">Disputed card deposit playbook</a> for the steps, checks and reply templates.</p></div>`:''}</div>`;
+ const allAuto=c.steps.every((s,i)=>isAuto(s)||S.off[i]);
+ let h='';
+ if(S.phase==='done')h+=S.manual?`<div class="info fade"><span>ⓘ</span><span>Plan stopped at step ${S.failAt+1}. Steps ${S.failAt+1}–${c.steps.length} are now manual: ${c.failNext||''}</span></div>`:`<div class="ok-msg fade"><b>✓ Plan executed</b>${fmt(c.done)}</div>`;
+ if(S.rejected)h+=`<div class="info fade"><span>ⓘ</span><span><b>Plan rejected.</b> Your reason (“${S.rejected}”) was sent as feedback. Resolve the case using the widgets.</span></div>`;
+ h+=`<p class="lab">Case summary</p><p style="margin:0">${c.summary}</p>`;
+ if(nx())h+=`<div class="nx conf"><b>${c.conf[1]}.</b> ${c.conf[2]}</div>`;
+ h+=`<div class="box" ${S.art?'open':''}><button type="button" id="art" aria-expanded="${S.art}"><span class="lab">Key artifacts <small>(${c.art.length})</small></span>${CHEV}</button><div class="in2"><ul>${c.art.map(a=>`<li>${a}</li>`).join('')}</ul></div></div>`;
+ const edited=nx()&&(S.amt!==c.amt||S.reply!=null);
+ h+=`<div class="plan"><p class="lab planhead">Proposed plan <small>${c.steps.length} steps · ~${c.steps.length} min</small>${edited?`<span class="edited nx">Edited by you${S.phase==='plan'?' · <button type="button" class="lnkmini" id="resetPlan">Reset</button>':''}</span>`:''}</p><ol>${c.steps.map((s,i)=>step(s,i)).join('')}</ol></div>`;
+ h+=`<div class="box" ${S.src?'open':''}><button type="button" id="src" aria-expanded="${S.src}"><span class="lab">Sources <small>(${c.sources})</small></span>${CHEV}</button><div class="in2"><ul><li>Wallet transactions</li><li>Bonus history</li><li>Promotion terms</li><li>Player profile</li>${c.sources>5?'<li>Promotions service log</li>':''}<li>Reply templates</li></ul></div></div>`;
+ if(S.phase==='plan'&&!S.rejected){
+  if(allAuto)h+=`<div class="info"><span>ⓘ</span><span>All steps run automatically once you accept the plan. Every action is logged to Audit Notes.</span></div><button class="run" type="button" id="go" ${S.editAmt||S.editReply?'disabled':''}>▶ ACCEPT &amp; RUN</button>`;
+  else{h+=`<div class="info"><span>ⓘ</span><span>This plan includes manual steps, so it can’t run automatically. Please follow the steps yourself and copy the proposed reply.</span></div>`}
+  if(nx())h+=S.reject?`<div class="nx rjx fade"><p class="lab">Why are you rejecting the plan?</p>${['The facts are wrong','The plan is wrong','I’ll handle it myself'].map(r=>`<label><input type="radio" name="rj" value="${r}"> ${r}</label>`).join('')}<div style="margin-top:6px;display:flex;gap:6px"><button class="sbtn pri" type="button" id="rjok" disabled>Reject plan</button><button class="sbtn" type="button" id="rjno">Cancel</button></div></div>`
+   :`<div style="text-align:center;margin-top:10px"><button class="lnk nx" type="button" id="rj" style="padding:4px 10px">Reject plan</button></div>`}
+ return h}
+function step(s,i){const st=S.st[i]||'',off=S.off[i],auto=isAuto(s);const c0=CASES[cur];const hasManual=c0.steps.some(x=>!x.a);const editable=nx()&&S.phase==='plan'&&!S.rejected&&!hasManual;
+ let h=`<li class="${off?'off':st==='run'?'busy':st}"><b>${fmt(s.t)}</b><p>${s.d}</p>${off?'<span class="tag man">Skipped</span>':''}`;
+ if(editable&&s.bonus&&!S.editAmt){h+=`<span class="stepact nx">`;
+  if(s.bonus&&!off&&!S.editAmt)h+=`<button class="mini" type="button" id="editAmt">✎ Edit amount</button>`;
+  h+=`</span>`}
+ if(s.bonus&&S.editAmt&&editable)h+=`<div class="amt nx"><label for="amtIn">Bonus amount</label><div class="amtrow"><span class="cur">€</span><input id="amtIn" type="number" min="1" step="1" value="${S.amt}"><button class="sbtn" type="button" id="amtCancel">Cancel</button><button class="sbtn pri" type="button" id="amtSave">Save</button></div><p class="fine" style="margin:4px 0 0">${S.amtErr||`Promotion maximum ${eur(CASES[cur].max)}.`}</p></div>`;
+ if(s.bonus&&s.a&&!auto&&!off)h+=`<p class="fine" style="margin:4px 0 0;color:#8a5a00">Above ${eur(AUTO_LIMIT)}, so this step needs a VIP manager and becomes manual.</p>`;
+ if(s.reply){if(editable&&S.editReply)h+=`<div class="nx" style="padding:8px 10px;margin-top:6px"><label class="fbl" for="replyIn">Reply to the player</label><textarea id="replyIn" class="replyin" rows="6">${replyText(s).replace(/</g,'&lt;')}</textarea><div class="amtrow" style="justify-content:flex-end"><button class="sbtn" type="button" id="replyCancel">Cancel</button><button class="sbtn pri" type="button" id="replySave">Save</button></div></div>`;
+  else h+=`<div class="reply">${replyText(s).replace(/</g,'&lt;')}</div><div class="replyact"><button class="copy" type="button" data-copy="${i}">${S.copied===i?'Copied':'⧉ Copy text'}</button>${editable&&!S.editAmt?'<button class="copy nx" type="button" id="editReply">✎ Edit reply</button>':''}${S.reply!=null&&nx()?'<span class="fine" style="margin:0">Edited by you</span>':''}</div>`}
+ if(st==='fail')h+=`<div class="err">${s.failMsg} The Case Assistant stopped here, so this step and the ones after it are now manual.</div>`;
+ return h+'</li>'}
+
+function wire(c){const $=id=>document.getElementById(id),on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
+ on('hdr',()=>{S.hdr=!S.hdr;still=true;consoleView()});on('art',()=>{S.art=!S.art;still=true;consoleView()});on('src',()=>{S.src=!S.src;still=true;consoleView()});
+ app.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const t=replyText(c.steps[+b.dataset.copy]);try{await navigator.clipboard.writeText(t)}catch(e){}S.copied=+b.dataset.copy;still=true;consoleView();later(()=>{S.copied=null;still=true;consoleView()},1800)});
+ on('editAmt',()=>{S.editAmt=true;S.amtErr='';consoleView();const i=$('amtIn');if(i){i.focus();i.select()}});
+ on('amtCancel',()=>{S.editAmt=false;S.amtErr='';consoleView()});
+ on('amtSave',()=>{const v=parseFloat($('amtIn').value);if(!(v>0)){S.amtErr='Enter an amount above €0.';return consoleView()}if(v>c.max){S.amtErr=`The promotion allows up to ${eur(c.max)}.`;return consoleView()}const old=eur(S.amt);S.amt=Math.round(v*100)/100;if(S.reply!=null)S.reply=S.reply.split(old).join(eur(S.amt));S.editAmt=false;S.amtErr='';consoleView()});
+ on('go',()=>runSteps(0));
+  on('resetPlan',()=>{S.off={};S.amt=c.amt;S.editAmt=false;S.reply=null;S.editReply=false;consoleView()});
+ on('editReply',()=>{S.editReply=true;consoleView();const r=$('replyIn');if(r)r.focus()});
+ on('replyCancel',()=>{S.editReply=false;consoleView()});
+ on('replySave',()=>{const v=$('replyIn').value.trim();const orig=fmt(c.steps.find(x=>x.reply).reply);S.reply=v&&v!==orig?v:null;S.editReply=false;consoleView()});
+ on('rj',()=>{S.reject=true;consoleView()});on('rjno',()=>{S.reject=false;consoleView()});
+ app.querySelectorAll('input[name=rj]').forEach(r=>r.onchange=()=>{$('rjok').disabled=false});
+ on('rjok',()=>{const v=app.querySelector('input[name=rj]:checked').value;S.reject=false;S.rejected=v;consoleView()});
+ // feedback
+ on('fbOpen',()=>{S.fbOpen=true;S.fbAnim=true;consoleView()});
+ on('fbCancel',()=>{S.fbOpen=false;S.fbDir=null;S.fbChips=[];S.fbText='';consoleView()});
+ app.querySelectorAll('.fbscrim').forEach(x=>x.onclick=()=>{S.fbOpen=false;consoleView()});
+ app.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{S.fbDir=b.dataset.dir;if(S.fbDir==='up')S.fbChips=[];consoleView();const ta=$('fbtxt');if(ta&&S.fbDir==='down')ta.focus()});
+ app.querySelectorAll('[data-chip]').forEach(b=>b.onclick=()=>{const ch=b.dataset.chip;S.fbChips=S.fbChips.includes(ch)?S.fbChips.filter(x=>x!==ch):[...S.fbChips,ch];b.classList.toggle('on')});
+ const ta=$('fbtxt');if(ta)ta.oninput=()=>{S.fbText=ta.value;$('fbSubmit').disabled=!(S.fbDir&&(S.fbDir==='up'||ta.value.trim()))};
+ on('fbSubmit',()=>{S.fbOpen=false;S.fbSent=true;consoleView()})}
+function instant(){const c=CASES[cur];c.steps.forEach((s,i)=>{if(!S.off[i])S.st[i]='done'});finish()}
+function finish(){S.phase='done';S.resolved=true;consoleView()}
+function runSteps(i){const c=CASES[cur];S.phase='running';
+ while(i<c.steps.length&&S.off[i])i++;
+ if(i>=c.steps.length)return finish();
+ S.st[i]='run';consoleView();
+ later(()=>{const s=c.steps[i];if(s.fail&&!S.failed){S.failed=true;S.st[i]='fail';c.steps.forEach((x,j)=>{if(j>i&&!S.off[j])S.st[j]='man'});S.manual=true;S.failAt=i;S.phase='done';consoleView();return}
+  S.st[i]='done';runSteps(i+1)},850)}
+function setMode(m){mode=m;document.getElementById('mShip').setAttribute('aria-pressed',m==='ship');document.getElementById('mNext').setAttribute('aria-pressed',m==='next');
+ document.getElementById('mHint').textContent=m==='ship'?'The flow as it was released.':'My ideas after launch are marked “Next”. Nothing here shipped.';
+ if(screen!=='console')return;
+ if(S.phase==='plan'||S.phase==='oos'||S.phase==='load'){if(m==='ship'){S.off={};S.amt=CASES[cur].amt||0;S.editAmt=false;S.reply=null;S.editReply=false;S.reject=false;S.rejected=null}consoleView()}
+ else{clear();const keep={fbSent:S.fbSent};S=fresh();Object.assign(S,keep);S.phase=CASES[cur].oos?'oos':'plan';consoleView()}}
+document.getElementById('mShip').onclick=()=>setMode('ship');
+document.getElementById('mNext').onclick=()=>setMode('next');
+document.getElementById('toTool').onclick=()=>{clear();screen='tool';render()};
+render();
+})();
+</script>
+</body>
+</html>
