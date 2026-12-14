@@ -18,7 +18,8 @@
 /* page */
 .pt-wrap{max-width:1400px;margin:0 auto;padding:0 clamp(12px,3vw,32px)}
 .pt-intro{padding:0 0 28px}
-.pt-intro .lead{margin:0 0 24px;max-width:760px}
+.pt-intro .lead{margin:0 0 10px;max-width:760px}
+.codeline{margin:0 0 24px;font-size:16px;color:var(--mute)}
 .try{margin:0;padding:0;list-style:none;font-size:15px;line-height:1.5;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 @media (max-width:1100px){.try{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .try li{padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--mute)}
@@ -251,6 +252,7 @@
     <h1>Prototype: the Case Assistant, recreated</h1>
     <div class="pt-intro">
       <p class="lead">A clickable recreation of the shipped flow, from the case tool to a resolved ticket, with fictional data. Switch to “What I’d add next” to see the ideas I’d explore after launch.</p>
+      <p class="codeline">I also built it as a working React app with Claude: <a href="https://stelakichukova.github.io/case-assistant-prototype/">open the live app</a> or <a href="https://github.com/stelakichukova/case-assistant-prototype">view the code on GitHub</a>.</p>
       <ul class="try">
         <li><b>CASE-101 · Missing bonus</b> Every step is automated, so the agent can accept and run the plan.</li>
         <li><b>CASE-102 · Missing VIP bonus</b> Some steps need a person, so the plan is followed manually.</li>
